@@ -30,7 +30,7 @@ export default function TermsPage() {
             <h2 className="font-heading text-xl font-bold text-charcoal-600">4. Quyền sở hữu trí tuệ</h2>
             <p>Toàn bộ nội dung website (logo, hình ảnh, văn bản, thiết kế, câu đố) thuộc quyền sở hữu của Hanoi Mystery Box.</p>
             <h2 className="font-heading text-xl font-bold text-charcoal-600">5. Liên hệ</h2>
-            <p>Mọi thắc mắc về điều khoản: <strong>hello@hanoimysterybox.vn</strong></p>
+            <p>Mọi thắc mắc về điều khoản: <strong>tahutrong300907@gmail.com</strong> · ĐT: <strong>0329 854 509</strong></p>
           </div>
         </div>
       </section>

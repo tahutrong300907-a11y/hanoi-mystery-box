@@ -265,7 +265,7 @@ export default function CheckoutPage() {
                     </label>
                     <input
                       {...register('customer_phone')}
-                      placeholder="0912345678"
+                      placeholder="0329854509"
                       className="w-full px-4 py-2.5 rounded-lg border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-deep-red-200"
                     />
                     {errors.customer_phone && (

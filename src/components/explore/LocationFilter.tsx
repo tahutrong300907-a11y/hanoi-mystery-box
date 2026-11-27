@@ -21,7 +21,7 @@ interface LocationFilterProps {
   onSortChange: (sort: string) => void;
 }
 
-const DISTRICTS = ['Hoàn Kiếm', 'Ba Đình', 'Đống Đa', 'Tây Hồ', 'Gia Lâm'];
+const DISTRICTS = ['Hoàn Kiếm', 'Ba Đình', 'Đống Đa', 'Tây Hồ', 'Cầu Giấy', 'Hà Đông', 'Gia Lâm'];
 
 export function LocationFilter({
   selectedCategory,

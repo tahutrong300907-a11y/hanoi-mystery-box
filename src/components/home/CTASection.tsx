@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Shield, Truck, HeadphonesIcon } from 'lucide-react';
+import { FadeIn, FloatingLanternParticles } from '@/components/ui/MotionPrimitives';
 
 const badges = [
   { icon: Shield, label: 'Thanh toán an toàn' },
@@ -17,7 +18,9 @@ export function CTASection() {
         backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23B8860B' fill-opacity='0.3'%3E%3Cpath d='M20 20h20v20H20z'/%3E%3C/g%3E%3C/svg%3E")`,
       }} />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+      <FloatingLanternParticles />
+
+      <FadeIn className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
           Sẵn sàng khám phá
           <br />
@@ -30,7 +33,7 @@ export function CTASection() {
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link href="/box">
-            <Button size="lg" variant="golden">
+            <Button size="lg" variant="golden" className="btn-shine shadow-lg">
               Đặt mua Mystery Box
             </Button>
           </Link>
@@ -50,7 +53,7 @@ export function CTASection() {
             </div>
           ))}
         </div>
-      </div>
+      </FadeIn>
     </section>
   );
 }

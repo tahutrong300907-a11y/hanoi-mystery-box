@@ -19,6 +19,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useCart } from '@/hooks/use-cart';
 import { Button } from '@/components/ui/Button';
 import { SearchOverlay } from '@/components/layout/SearchOverlay';
+import { ScrollProgressBar } from '@/components/ui/MotionPrimitives';
 
 export function Header() {
   const pathname = usePathname();
@@ -93,6 +94,7 @@ export function Header() {
 
   return (
     <>
+      <ScrollProgressBar />
       <header
         className={cn(
           'fixed top-0 left-0 right-0 z-40 transition-all duration-300',

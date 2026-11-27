@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Gift, Key, Map, Award } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { assetUrl } from '@/lib/utils';
+import { FadeIn, StaggerGroup, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 const features = [
   { icon: Gift, title: 'Vật phẩm bí ẩn', desc: 'Mỗi hộp chứa các vật phẩm, phong bì mật thư được thiết kế thủ công' },
@@ -14,17 +15,17 @@ export function MysteryBoxPreview() {
   return (
     <section className="py-20 lg:py-28 bg-cream-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <FadeIn className="text-center mb-14">
           <span className="text-golden-500 font-medium text-sm tracking-widest uppercase">Sản phẩm</span>
           <h2 className="mt-3 section-heading">Mystery Box</h2>
           <p className="section-subheading mx-auto">
             Hộp bí ẩn chứa đựng những trải nghiệm khám phá Hà Nội độc đáo
           </p>
-        </div>
+        </FadeIn>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Box Visual */}
-          <div className="relative group">
+          <FadeIn direction="right" className="relative group">
             <div className="aspect-[4/3] rounded-2xl bg-charcoal-800 overflow-hidden shadow-2xl border border-golden-400/20 relative">
               <img
                 src={assetUrl('/images/mystery-box.jpg')}
@@ -44,32 +45,31 @@ export function MysteryBoxPreview() {
                 </span>
               </div>
             </div>
-          </div>
+          </FadeIn>
 
           {/* Features */}
-          <div>
+          <FadeIn direction="left" delay={0.1}>
             <h3 className="font-heading text-2xl font-bold text-charcoal-600 mb-6">
               Bên trong mỗi hộp bí ẩn
             </h3>
-            <div className="space-y-4">
+            <StaggerGroup staggerDelay={0.08} className="space-y-4">
               {features.map((feature) => (
-                <div
-                  key={feature.title}
-                  className="flex gap-4 p-4 rounded-xl bg-white border border-cream-300 hover:border-golden-300 hover:shadow-md transition-all duration-300"
-                >
-                  <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-deep-red-50 flex items-center justify-center">
-                    <feature.icon className="h-6 w-6 text-deep-red-500" />
+                <StaggerItem key={feature.title}>
+                  <div className="flex gap-4 p-4 rounded-xl bg-white border border-cream-300 hover:border-golden-300 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-deep-red-50 flex items-center justify-center">
+                      <feature.icon className="h-6 w-6 text-deep-red-500" />
+                    </div>
+                    <div>
+                      <h4 className="font-heading font-semibold text-charcoal-600">{feature.title}</h4>
+                      <p className="mt-1 text-charcoal-400 text-sm">{feature.desc}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-heading font-semibold text-charcoal-600">{feature.title}</h4>
-                    <p className="mt-1 text-charcoal-400 text-sm">{feature.desc}</p>
-                  </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/box">
-                <Button variant="primary" size="lg">
+                <Button variant="primary" size="lg" className="btn-shine">
                   Xem chi tiết sản phẩm
                 </Button>
               </Link>
@@ -79,7 +79,7 @@ export function MysteryBoxPreview() {
                 </Button>
               </Link>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

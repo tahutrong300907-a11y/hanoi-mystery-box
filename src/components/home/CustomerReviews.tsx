@@ -5,6 +5,7 @@ import { Star } from 'lucide-react';
 import Link from 'next/link';
 import { INITIAL_REVIEWS, type ReviewItem } from '@/data/hanoi-data';
 import { getLocalReviews } from '@/lib/local-store';
+import { FadeIn, StaggerGroup, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -32,20 +33,18 @@ export function CustomerReviews() {
   return (
     <section className="py-20 lg:py-28 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <FadeIn className="text-center mb-14">
           <span className="text-golden-500 font-medium text-sm tracking-widest uppercase">Cảm nhận</span>
           <h2 className="mt-3 section-heading">Đánh giá từ khách hàng</h2>
           <p className="section-subheading mx-auto">
             Những trải nghiệm từ người đã tham gia hành trình giải mã Hà Nội
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <StaggerGroup staggerDelay={0.09} className="grid md:grid-cols-3 gap-8">
           {reviews.map((review) => (
-            <div
-              key={review.id}
-              className="p-6 rounded-2xl bg-cream-50 border border-cream-200 hover:shadow-lg transition-all duration-300 flex flex-col"
-            >
+            <StaggerItem key={review.id} className="h-full">
+              <div className="h-full p-6 rounded-2xl bg-cream-50 border border-cream-200 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col">
               <div className="flex items-center justify-between mb-3">
                 <StarRating rating={review.rating} />
                 {review.isSample && (
@@ -65,9 +64,10 @@ export function CustomerReviews() {
                   </p>
                 </div>
               </div>
-            </div>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
 
         <div className="mt-10 text-center">
           <Link

@@ -38,7 +38,7 @@ export function PageBanner({
         src={assetUrl(backgroundImage)}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover opacity-30"
+        className="absolute inset-0 h-full w-full object-cover opacity-35 animate-ken-burns"
       />
       <div className="absolute inset-0 bg-gradient-to-br from-charcoal-900/90 via-deep-red-900/80 to-charcoal-900/90" />
       <div
@@ -69,7 +69,7 @@ export function PageBanner({
           </nav>
         )}
 
-        <div className="max-w-3xl">
+        <div className="max-w-3xl animate-slide-up">
           {eyebrow && (
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-golden-500/15 border border-golden-400/40 text-golden-200 text-xs font-semibold uppercase tracking-widest mb-4">
               {eyebrow}

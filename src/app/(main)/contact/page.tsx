@@ -8,11 +8,10 @@ import {
   Phone,
   MapPin,
   Facebook,
-  Instagram,
-  Youtube,
   CheckCircle2,
   Loader2,
   Clock,
+  ExternalLink,
 } from 'lucide-react';
 import { contactFormSchema, type ContactFormData } from '@/lib/validations';
 import { Button } from '@/components/ui/Button';
@@ -171,7 +170,7 @@ export default function ContactPage() {
                       {...register('phone')}
                       type="tel"
                       className="w-full px-4 py-3 rounded-xl border border-cream-300 bg-white text-charcoal-600 text-sm focus:outline-none focus:ring-2 focus:ring-deep-red-200"
-                      placeholder="0912 345 678"
+                      placeholder="0329 854 509"
                     />
                   </div>
                   <div>
@@ -268,25 +267,35 @@ export default function ContactPage() {
 
               <div className="p-6 rounded-2xl bg-cream-50 border border-cream-200">
                 <h3 className="font-heading text-lg font-bold text-charcoal-600 mb-4">
-                  Mạng xã hội
+                  Mạng xã hội &amp; Kết nối nhanh
                 </h3>
-                <div className="flex gap-3">
-                  {[
-                    { icon: Facebook, href: SITE_CONFIG.social.facebook, label: 'Facebook' },
-                    { icon: Instagram, href: SITE_CONFIG.social.instagram, label: 'Instagram' },
-                    { icon: Youtube, href: SITE_CONFIG.social.youtube, label: 'YouTube' },
-                  ].map(({ icon: Icon, href, label }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="w-11 h-11 rounded-lg bg-white border border-cream-300 flex items-center justify-center text-charcoal-400 hover:bg-deep-red-50 hover:text-deep-red-500 hover:border-deep-red-200 transition-all"
-                    >
-                      <Icon className="h-5 w-5" />
-                    </a>
-                  ))}
+                <div className="space-y-3">
+                  <a
+                    href={SITE_CONFIG.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-cream-300 text-charcoal-600 hover:bg-deep-red-50 hover:text-deep-red-600 hover:border-deep-red-200 transition-all group"
+                  >
+                    <span className="flex items-center gap-3 font-medium text-sm">
+                      <span className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <Facebook className="h-5 w-5" />
+                      </span>
+                      Facebook chính thức
+                    </span>
+                    <ExternalLink className="h-4 w-4 text-charcoal-300 group-hover:text-deep-red-500" />
+                  </a>
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-cream-300 text-charcoal-600 hover:bg-deep-red-50 hover:text-deep-red-600 hover:border-deep-red-200 transition-all group"
+                  >
+                    <span className="flex items-center gap-3 font-medium text-sm">
+                      <span className="w-9 h-9 rounded-lg bg-deep-red-50 text-deep-red-500 flex items-center justify-center">
+                        <Mail className="h-5 w-5" />
+                      </span>
+                      {SITE_CONFIG.email}
+                    </span>
+                    <ExternalLink className="h-4 w-4 text-charcoal-300 group-hover:text-deep-red-500" />
+                  </a>
                 </div>
               </div>
             </div>

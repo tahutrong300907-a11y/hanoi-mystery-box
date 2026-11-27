@@ -153,11 +153,73 @@
 
   /* Card hover lift */
   .card-hover {
-    @apply transition-all duration-300 ease-out;
+    @apply transition-all duration-500 ease-out;
+    will-change: transform, box-shadow;
   }
 
   .card-hover:hover {
-    @apply -translate-y-1 shadow-lg;
+    @apply -translate-y-1.5 shadow-xl border-golden-300/70;
+  }
+
+  /* Subtle button light sweep */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  .btn-shine:hover::after {
+    left: 140%;
+  }
+
+  @keyframes ken-burns-slow {
+    0% {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+      transform: scale(1.08) translate3d(-1%, -1%, 0);
+    }
+  }
+
+  .animate-ken-burns {
+    animation: ken-burns-slow 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes float-gentle {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .animate-float-gentle {
+    animation: float-gentle 4.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-ken-burns,
+    .animate-float-gentle {
+      animation: none !important;
+    }
   }
 
   /* Link underline animation */

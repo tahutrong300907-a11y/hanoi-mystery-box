@@ -7,10 +7,7 @@ import {
   Mail,
   Phone,
   MapPin,
-  Send,
   Facebook,
-  Instagram,
-  Youtube,
 } from 'lucide-react';
 import { SITE_CONFIG } from '@/constants';
 import { Button } from '@/components/ui/Button';
@@ -44,10 +41,9 @@ const footerLinks = {
 };
 
 const socialLinks = [
-  { label: 'Facebook', href: SITE_CONFIG.social.facebook, icon: Facebook },
-  { label: 'Instagram', href: SITE_CONFIG.social.instagram, icon: Instagram },
-  { label: 'YouTube', href: SITE_CONFIG.social.youtube, icon: Youtube },
-  { label: 'TikTok', href: SITE_CONFIG.social.tiktok, icon: Send },
+  { label: 'Facebook chính thức', href: SITE_CONFIG.social.facebook, icon: Facebook },
+  { label: 'Gửi Email', href: `mailto:${SITE_CONFIG.email}`, icon: Mail },
+  { label: 'Gọi Hotline', href: `tel:${SITE_CONFIG.phone.replace(/\s/g, '')}`, icon: Phone },
 ];
 
 export function Footer() {

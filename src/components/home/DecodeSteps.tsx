@@ -1,4 +1,5 @@
 import { KeyRound, Target, Lightbulb, CheckCircle2, Lock } from 'lucide-react';
+import { FadeIn, StaggerGroup, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 const decodeSteps = [
   {
@@ -37,37 +38,36 @@ export function DecodeSteps() {
   return (
     <section className="py-20 lg:py-28 bg-cream-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <FadeIn className="text-center mb-14">
           <span className="text-golden-500 font-medium text-sm tracking-widest uppercase">Giải mã</span>
           <h2 className="mt-3 section-heading">Các bước giải mã</h2>
           <p className="section-subheading mx-auto">
             Quy trình giải mã từ khi nhận hộp đến khi hoàn thành hành trình
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="max-w-3xl mx-auto space-y-6">
+        <StaggerGroup staggerDelay={0.08} className="max-w-3xl mx-auto space-y-6">
           {decodeSteps.map((step, index) => (
-            <div
-              key={step.title}
-              className="flex gap-6 items-start p-6 rounded-2xl bg-white border border-cream-300 hover:shadow-lg transition-all duration-300"
-            >
-              <div className={`flex-shrink-0 w-14 h-14 rounded-xl border-2 flex items-center justify-center ${step.color}`}>
-                <step.icon className="h-7 w-7" />
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold text-charcoal-300 bg-cream-200 px-2 py-0.5 rounded">
-                    Bước {index + 1}
-                  </span>
-                  <h3 className="font-heading text-lg font-bold text-charcoal-600">{step.title}</h3>
+            <StaggerItem key={step.title}>
+              <div className="flex gap-6 items-start p-6 rounded-2xl bg-white border border-cream-300 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                <div className={`flex-shrink-0 w-14 h-14 rounded-xl border-2 flex items-center justify-center ${step.color}`}>
+                  <step.icon className="h-7 w-7" />
                 </div>
-                <p className="mt-2 text-charcoal-400 text-sm leading-relaxed">
-                  {step.description}
-                </p>
+                <div className="flex-1">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-bold text-charcoal-300 bg-cream-200 px-2 py-0.5 rounded">
+                      Bước {index + 1}
+                    </span>
+                    <h3 className="font-heading text-lg font-bold text-charcoal-600">{step.title}</h3>
+                  </div>
+                  <p className="mt-2 text-charcoal-400 text-sm leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

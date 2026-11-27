@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Clock, MapPin, KeyRound } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { INITIAL_ROUTES } from '@/data/hanoi-data';
+import { FadeIn, StaggerGroup, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 const difficultyLabels = { easy: 'Dễ', medium: 'Trung bình', hard: 'Khó' };
 const difficultyColors = { easy: 'success' as const, medium: 'warning' as const, hard: 'danger' as const };
@@ -10,20 +11,18 @@ export function FeaturedRoutes() {
   return (
     <section className="py-20 lg:py-28 bg-cream-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <FadeIn className="text-center mb-14">
           <span className="text-golden-500 font-medium text-sm tracking-widest uppercase">Hành trình</span>
           <h2 className="mt-3 section-heading">Các hành trình khám phá</h2>
           <p className="section-subheading mx-auto">
             Chọn hành trình phù hợp và bắt đầu cuộc phiêu lưu khám phá Hà Nội
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <StaggerGroup staggerDelay={0.1} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {INITIAL_ROUTES.map((route) => (
-            <div
-              key={route.slug}
-              className="h-full rounded-2xl bg-white border border-cream-300 overflow-hidden card-hover flex flex-col"
-            >
+            <StaggerItem key={route.slug} className="h-full">
+              <div className="h-full rounded-2xl bg-white border border-cream-300 overflow-hidden card-hover flex flex-col">
               <Link href={`/explore?route=${route.slug}`} className="block relative h-48 overflow-hidden bg-charcoal-800">
                 {route.cover_image ? (
                   <img
@@ -78,9 +77,10 @@ export function FeaturedRoutes() {
                   </Link>
                 </div>
               </div>
-            </div>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { KeyRound, Map as MapIcon } from 'lucide-react';
 import { LocationCard } from '@/components/explore/LocationCard';
 import { LocationFilter } from '@/components/explore/LocationFilter';
@@ -177,8 +178,21 @@ function ExploreContent() {
                     : 'space-y-4'
                 }
               >
-                {filteredLocations.map((loc) => (
-                  <LocationCard key={loc.slug} location={loc} viewMode={viewMode} />
+                {filteredLocations.map((loc, idx) => (
+                  <motion.div
+                    key={loc.slug}
+                    layout
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: Math.min(idx * 0.04, 0.32),
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="h-full"
+                  >
+                    <LocationCard location={loc} viewMode={viewMode} />
+                  </motion.div>
                 ))}
               </div>
             </>

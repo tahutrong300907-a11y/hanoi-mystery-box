@@ -1,4 +1,5 @@
 import { ShoppingBag, Package, QrCode, Trophy } from 'lucide-react';
+import { FadeIn, StaggerGroup, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 const steps = [
   {
@@ -31,25 +32,25 @@ export function HowItWorks() {
   return (
     <section className="py-20 lg:py-28 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
+        <FadeIn className="text-center mb-14">
           <span className="text-golden-500 font-medium text-sm tracking-widest uppercase">Hướng dẫn</span>
           <h2 className="mt-3 section-heading">Quy trình chơi</h2>
           <p className="section-subheading mx-auto">
             Chỉ cần 4 bước đơn giản để bắt đầu hành trình khám phá
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <StaggerGroup staggerDelay={0.1} className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((item, index) => (
-            <div key={item.step} className="relative text-center group">
+            <StaggerItem key={item.step} className="relative text-center group">
               {/* Connecting line */}
               {index < steps.length - 1 && (
                 <div className="hidden lg:block absolute top-14 left-[60%] w-[80%] h-[2px] bg-cream-300" />
               )}
 
-              <div className="relative z-10">
-                <div className="inline-flex items-center justify-center w-28 h-28 rounded-2xl bg-cream-100 border-2 border-cream-300 group-hover:border-deep-red-200 group-hover:bg-deep-red-50 transition-all duration-300">
-                  <item.icon className="h-12 w-12 text-deep-red-500" />
+              <div className="relative z-10 inline-block">
+                <div className="inline-flex items-center justify-center w-28 h-28 rounded-2xl bg-cream-100 border-2 border-cream-300 group-hover:border-deep-red-200 group-hover:bg-deep-red-50 group-hover:-translate-y-1.5 transition-all duration-300">
+                  <item.icon className="h-12 w-12 text-deep-red-500 group-hover:scale-110 transition-transform duration-300" />
                 </div>
                 <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-golden-500 text-white text-sm font-bold flex items-center justify-center shadow-md">
                   {item.step}
@@ -62,9 +63,9 @@ export function HowItWorks() {
               <p className="mt-3 text-charcoal-400 text-sm leading-relaxed">
                 {item.description}
               </p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

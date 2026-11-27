@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Map as MapIcon, Compass, Navigation, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { INITIAL_LANDMARKS } from '@/data/hanoi-data';
+import { FadeIn } from '@/components/ui/MotionPrimitives';
 
 export function MapPreviewSection() {
   const highlights = INITIAL_LANDMARKS.slice(0, 4);
@@ -9,7 +10,7 @@ export function MapPreviewSection() {
   return (
     <section className="py-20 lg:py-24 bg-cream-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-white border border-cream-200 shadow-sm overflow-hidden grid lg:grid-cols-12">
+        <FadeIn className="rounded-3xl bg-white border border-cream-200 shadow-sm overflow-hidden grid lg:grid-cols-12">
           {/* Left info */}
           <div className="lg:col-span-5 p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-golden-600">
@@ -94,7 +95,7 @@ export function MapPreviewSection() {
               <span className="text-golden-300 font-medium">Cập nhật liên tục</span>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

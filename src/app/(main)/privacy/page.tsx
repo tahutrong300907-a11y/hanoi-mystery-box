@@ -41,7 +41,7 @@ export default function PrivacyPage() {
             <h2 className="font-heading text-xl font-bold text-charcoal-600">4. Quyền của người dùng</h2>
             <p>Bạn có quyền truy cập, chỉnh sửa, xóa thông tin cá nhân hoặc rút lại sự đồng ý bất cứ lúc nào. Liên hệ chúng tôi qua email để thực hiện các quyền này.</p>
             <h2 className="font-heading text-xl font-bold text-charcoal-600">5. Liên hệ</h2>
-            <p>Mọi thắc mắc về chính sách quyền riêng tư, vui lòng liên hệ: <strong>hello@hanoimysterybox.vn</strong></p>
+            <p>Mọi thắc mắc về chính sách quyền riêng tư, vui lòng liên hệ: <strong>tahutrong300907@gmail.com</strong> · ĐT: <strong>0329 854 509</strong></p>
           </div>
         </div>
       </section>

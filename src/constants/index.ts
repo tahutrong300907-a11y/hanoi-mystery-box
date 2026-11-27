@@ -6,15 +6,15 @@ export const SITE_CONFIG = {
   sloganVi: 'Mở hộp bí ẩn – Khám phá Hà Nội',
   description:
     'Nền tảng khám phá văn hóa, lịch sử và địa danh Hà Nội thông qua các hộp bí ẩn và trò chơi giải mã.',
-  url: process.env.NEXT_PUBLIC_APP_URL || 'https://hanoimysterybox.vn',
-  email: 'hello@hanoimysterybox.vn',
-  phone: '0912 345 678',
+  url: process.env.NEXT_PUBLIC_APP_URL || 'https://tahutrong300907-a11y.github.io/hanoi-mystery-box',
+  email: 'tahutrong300907@gmail.com',
+  phone: '0329 854 509',
   address: 'Hà Nội, Việt Nam',
   social: {
-    facebook: 'https://facebook.com/hanoimysterybox',
-    instagram: 'https://instagram.com/hanoimysterybox',
-    tiktok: 'https://tiktok.com/@hanoimysterybox',
-    youtube: 'https://youtube.com/@hanoimysterybox',
+    facebook: 'https://www.facebook.com/profile.php?id=61596576432770',
+    instagram: 'https://www.facebook.com/profile.php?id=61596576432770',
+    tiktok: 'https://www.facebook.com/profile.php?id=61596576432770',
+    youtube: 'https://www.facebook.com/profile.php?id=61596576432770',
   },
 };
 

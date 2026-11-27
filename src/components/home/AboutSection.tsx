@@ -1,11 +1,17 @@
 import { MapPin, Puzzle, Users, Award } from 'lucide-react';
 import { assetUrl } from '@/lib/utils';
+import {
+  AnimatedCounter,
+  FadeIn,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/ui/MotionPrimitives';
 
 const stats = [
-  { icon: MapPin, value: '10+', label: 'Địa danh di sản Hà Nội' },
-  { icon: Puzzle, value: '7', label: 'Nhóm trải nghiệm văn hóa' },
-  { icon: Users, value: '3', label: 'Tuyến hành trình giải mã' },
-  { icon: Award, value: '100%', label: 'Xác thực đáp án bảo mật' },
+  { icon: MapPin, target: 18, suffix: '+', label: 'Địa danh nổi tiếng Hà Nội' },
+  { icon: Puzzle, target: 7, suffix: '', label: 'Nhóm trải nghiệm văn hóa' },
+  { icon: Users, target: 3, suffix: '', label: 'Tuyến hành trình giải mã' },
+  { icon: Award, target: 100, suffix: '%', label: 'Trải nghiệm tương tác sống động' },
 ];
 
 export function AboutSection() {
@@ -13,7 +19,7 @@ export function AboutSection() {
     <section className="py-20 lg:py-28 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div>
+          <FadeIn direction="right">
             <span className="text-golden-500 font-medium text-sm tracking-widest uppercase">
               Về dự án
             </span>
@@ -37,43 +43,50 @@ export function AboutSection() {
                 { title: 'Phù hợp nhóm bạn', desc: 'Chơi cùng bạn bè, gia đình' },
                 { title: 'Học qua trải nghiệm', desc: 'Kiến thức lịch sử thú vị' },
               ].map((item) => (
-                <div key={item.title} className="p-4 rounded-xl bg-cream-100 border border-cream-300">
+                <div
+                  key={item.title}
+                  className="p-4 rounded-xl bg-cream-100 border border-cream-300 hover:border-golden-300 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-300"
+                >
                   <h3 className="font-heading font-semibold text-charcoal-600 text-sm">{item.title}</h3>
                   <p className="mt-1 text-charcoal-400 text-xs">{item.desc}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </FadeIn>
 
-          <div className="relative">
-            <div className="aspect-square rounded-2xl overflow-hidden border border-cream-300 shadow-xl relative">
+          <FadeIn direction="left" delay={0.12} className="relative">
+            <div className="aspect-square rounded-2xl overflow-hidden border border-cream-300 shadow-xl relative group">
               <img
                 src={assetUrl('/images/ho-hoan-kiem.jpg')}
                 alt="Minh họa Hồ Hoàn Kiếm và Cầu Thê Húc – Di sản Hà Nội"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/75 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <p className="font-heading text-2xl font-bold">Unlock the Secrets of Hanoi</p>
                 <p className="mt-1 text-cream-200 text-sm">
-                  Kết hợp hộp quà thủ công & bản đồ tương tác Hà Nội
+                  Kết hợp hộp quà thủ công &amp; bản đồ tương tác 18+ điểm đến Hà Nội
                 </p>
               </div>
             </div>
-            <div className="absolute -top-4 -right-4 w-24 h-24 rounded-full bg-golden-100 opacity-50 -z-10" />
-            <div className="absolute -bottom-6 -left-6 w-32 h-32 rounded-full bg-deep-red-50 opacity-60 -z-10" />
-          </div>
+            <div className="animate-float-gentle absolute -top-4 -right-4 w-24 h-24 rounded-full bg-golden-100 opacity-50 -z-10" />
+            <div className="animate-float-gentle absolute -bottom-6 -left-6 w-32 h-32 rounded-full bg-deep-red-50 opacity-60 -z-10" />
+          </FadeIn>
         </div>
 
-        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <StaggerGroup staggerDelay={0.09} className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat) => (
-            <div key={stat.label} className="text-center p-6 rounded-xl bg-cream-50 border border-cream-200">
-              <stat.icon className="h-8 w-8 mx-auto text-deep-red-500" />
-              <p className="mt-3 font-heading text-3xl font-bold text-charcoal-600">{stat.value}</p>
-              <p className="mt-1 text-charcoal-400 text-sm">{stat.label}</p>
-            </div>
+            <StaggerItem key={stat.label}>
+              <div className="text-center p-6 rounded-2xl bg-cream-50 border border-cream-200 hover:border-golden-300 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                <stat.icon className="h-8 w-8 mx-auto text-deep-red-500" />
+                <p className="mt-3 font-heading text-3xl font-bold text-charcoal-600">
+                  <AnimatedCounter target={stat.target} suffix={stat.suffix} />
+                </p>
+                <p className="mt-1 text-charcoal-400 text-sm">{stat.label}</p>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

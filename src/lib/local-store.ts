@@ -214,7 +214,11 @@ export function saveLocalProducts(products: ProductEdition[]): void {
 }
 
 export function getLocalLocations(): LandmarkRecord[] {
-  return readJson<LandmarkRecord[]>(KEYS.locations, INITIAL_LANDMARKS);
+  const stored = readJson<LandmarkRecord[] | null>(KEYS.locations, null);
+  if (!stored || stored.length === 0) return INITIAL_LANDMARKS;
+  const existingSlugs = new Set(stored.map((l) => l.slug));
+  const missingDefaults = INITIAL_LANDMARKS.filter((l) => !existingSlugs.has(l.slug));
+  return missingDefaults.length > 0 ? [...stored, ...missingDefaults] : stored;
 }
 
 export function saveLocalLocations(locations: LandmarkRecord[]): void {

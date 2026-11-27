@@ -31,6 +31,14 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Extract latest source bundle if present
+        run: |
+          if [ -f site-source.tar.gz ]; then
+            echo "Extracting site-source.tar.gz..."
+            rm -rf src public scripts
+            tar -xzf site-source.tar.gz
+          fi
+
       - name: Install dependencies
         run: npm ci
 
